@@ -76,7 +76,7 @@ void update_book(int count){
     scanf("%d", &id);
     index = find_book(count, id);
     if(index==-1){
-        printf("Book with ID %d not found.\n", id);
+        printf("\nBook with ID %d not found.\n", id);
         return;
     }
     printf("1. Update price\n");
@@ -88,23 +88,23 @@ void update_book(int count){
             printf("Enter new price : ");
             scanf("%f", &book[index].price);
             if(book[index].price<=0){
-                printf("Invalid Book Price.\n");
+                printf("\nInvalid Book Price.\n");
                 return;
             }
-            printf("Book price updated successfully.\n");
+            printf("\nBook price updated successfully.\n");
             break;
         case 2:
             printf("Enter book status (1 = Available, 0 = Unavailable) : ");
             scanf("%d", &status);
             if(status!=0 && status!=1){
-                printf("Invalid status.\n");
+                printf("\nInvalid status.\n");
                 return;
             }
             book[index].status = status;
             printf("Book status updated successfully.\n");
             break;
         default:
-            printf("Invalid choice.\n");
+            printf("\nInvalid choice.\n");
     }
 }
     
@@ -114,13 +114,13 @@ void update_book(int count){
     scanf("%d", &id);
     index = find_book(count, id);
     if(index==-1){
-        printf("Book with ID %d not found.\n", id);
+        printf("\nBook with ID %d not found.\n", id);
         return count;
     }
     for(int i=index; i<count-1; i++){
         book[i] = book[i+1];
     }
-    printf("Book with ID %d deleted successfully.\n", id);
+    printf("\nBook with ID %d deleted successfully.\n", id);
     return count - 1;   
 }
 
@@ -130,7 +130,7 @@ void search_book(int count){
     scanf("%d", &id);
     index = find_book(count, id);
     if(index==-1){
-        printf("Book with ID %d not found.\n", id);
+        printf("\nBook with ID %d not found.\n", id);
         return;
     }
     printf("%-10s %-40s %-30s %-10s %-10s\n", "ID", "Title", "Author", "Price", "Status");
@@ -139,7 +139,7 @@ void search_book(int count){
 
 void display_books(int count){
     if(count==0){
-        printf("No books in the library.\n");
+        printf("\nNo books in the library.\n");
         return;
     }
     printf("%-10s %-40s %-30s %-10s %-10s\n", "ID", "Title", "Author", "Price", "Status");
@@ -188,7 +188,7 @@ int main(){
     printf("\n");
 
     if(choice<1 || choice>5){
-        printf("Invalid choice. Exiting...\n");
+        printf("\nInvalid choice. Exiting...\n");
         return 0;
     }
 
@@ -209,7 +209,7 @@ int main(){
             display_books(count);
             break;
         default:
-            printf("Invalid choice. \n");
+            printf("\nInvalid choice. \n");
     }
 
 }
