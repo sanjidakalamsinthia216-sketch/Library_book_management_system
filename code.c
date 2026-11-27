@@ -186,7 +186,7 @@ int main(){
     scanf("%d", &choice);
     printf("\n");
 
-    if(choice<1 || choice>6){
+    if(choice<1 || choice>5){
         printf("Invalid choice. Exiting...\n");
         return 0;
     }
