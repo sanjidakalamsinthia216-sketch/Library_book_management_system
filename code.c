@@ -43,6 +43,7 @@ int add_book(int count){
     scanf("%d", &new_book.id);
     if(new_book.id<=0){
         printf("Invalid Book ID.\n");
+        return count;
 
     }
     if(find_book(count, new_book.id)!=-1){
