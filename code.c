@@ -30,7 +30,7 @@ void print_book(struct Library *book){
     else{
         status = "Unavailable";
     }
-    printf("%-10d %-30s %-30s %-10.2f %-10s\n", book->id, book->title, book->author, book->price, status);
+    printf("%-10d %-40s %-30s %-10.2f %-10s\n", book->id, book->title, book->author, book->price, status);
 }
 
 int add_book(int count){
@@ -132,7 +132,7 @@ void search_book(int count){
         printf("Book with ID %d not found.\n", id);
         return;
     }
-    printf("%-10s %-30s %-20s %-10s %-10s\n", "ID", "Title", "Author", "Price", "Status");
+    printf("%-10s %-40s %-30s %-10s %-10s\n", "ID", "Title", "Author", "Price", "Status");
     print_book(&book[index]);
 }
 
@@ -141,7 +141,7 @@ void display_books(int count){
         printf("No books in the library.\n");
         return;
     }
-    printf("%-10s %-30s %-30s %-10s %-10s\n", "ID", "Title", "Author", "Price", "Status");
+    printf("%-10s %-40s %-30s %-10s %-10s\n", "ID", "Title", "Author", "Price", "Status");
     for(int i=0; i<count; i++){
        print_book(&book[i]);
     
